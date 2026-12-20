@@ -98,8 +98,6 @@ pre.code{background:var(--bg2);border:1px solid var(--line);border-radius:12px;p
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .pic{position:relative;isolation:isolate;max-width:440px;margin-inline:auto;width:100%}
-.pic::before{content:"";position:absolute;inset:-14%;z-index:-1;border-radius:38%;background:conic-gradient(from 0deg,var(--acc2),var(--acc),var(--acc2),var(--acc));filter:blur(64px);opacity:.42;animation:spin 14s linear infinite}
-[data-theme=light] .pic::before{opacity:.28}
 .pic img{border-radius:28px;border:1px solid var(--line);aspect-ratio:1/1;object-fit:cover;width:100%;background:var(--panel)}
 .chip{animation:bob 5s ease-in-out infinite}.c2{animation-delay:-2.5s}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes bob{50%{transform:translateY(-8px)}}
@@ -138,3 +136,12 @@ pre.code{background:var(--bg2);border:1px solid var(--line);border-radius:12px;p
 @media(max-width:900px){.ab{grid-template-columns:1fr;gap:36px}.fam{grid-template-columns:1fr 1fr}.t2 li{grid-template-columns:1fr;gap:4px}}
 @media(max-width:560px){.fam{grid-template-columns:1fr}.term{right:12px;bottom:84px}}
 @media(prefers-reduced-motion:reduce){.pic::before,.chip{animation:none!important}}
+
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+.pic::before{content:"";position:absolute;inset:-24%;z-index:-2;background:radial-gradient(circle at 18% 22%,var(--acc2) 0,transparent 34%),radial-gradient(circle at 86% 46%,var(--acc) 0,transparent 32%),radial-gradient(circle at 40% 92%,#ffb86b 0,transparent 28%);filter:blur(34px);opacity:.62;animation:spin 18s linear infinite}
+[data-theme=light] .pic::before{opacity:.4}
+.pic::after{content:"";position:absolute;inset:-3px;z-index:-1;border-radius:31px;background:conic-gradient(from var(--a),transparent 0 62%,var(--acc2) 82%,var(--acc) 100%);animation:ring 6s linear infinite}
+@keyframes ring{to{--a:360deg}}
+.bring,.bdot{position:fixed;z-index:100;pointer-events:none;border-radius:50%}
+.bring{width:130px;height:130px;border:2px solid var(--acc)}
+@media(prefers-reduced-motion:reduce){.pic::after{animation:none}}

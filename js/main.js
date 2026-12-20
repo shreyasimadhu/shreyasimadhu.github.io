@@ -132,6 +132,19 @@
       else if (e.key === 'Tab') { e.preventDefault(); var v = inp.value.toLowerCase(), m = v.indexOf(' ') < 0 ? names.filter(function (n) { return n.indexOf(v) === 0; }) : []; if (m.length === 1) inp.value = m[0] + ' '; else if (m.length > 1) print(m.join('  ')); }
     });
   }
+  /* Click burst: a ring plus dots that swirl outward */
+  document.addEventListener('pointerdown', function (e) {
+    if (reduce || e.target.closest('input,textarea,.term')) return;
+    var cs = ['#1fd6b5', '#8b7bff', '#ffb86b', '#ff5d56'], n = 14, x = e.clientX, y = e.clientY;
+    var ring = document.createElement('i'); ring.className = 'bring'; ring.style.left = x + 'px'; ring.style.top = y + 'px'; document.body.appendChild(ring);
+    ring.animate([{ transform: 'translate(-50%,-50%) scale(.15)', opacity: .9 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 0 }], { duration: 650, easing: 'cubic-bezier(.2,.7,.2,1)' }).onfinish = function () { ring.remove(); };
+    for (var i = 0; i < n; i++) {
+      var p = document.createElement('i'), a = i / n * 6.283 + Math.random() * .4, w = a + 1.1, d = 38 + Math.random() * 46, z = 3 + Math.random() * 4;
+      p.className = 'bdot'; p.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + z + 'px;height:' + z + 'px;background:' + cs[i % 4]; document.body.appendChild(p);
+      var at = function (g, k) { return 'translate(calc(-50% + ' + Math.cos(g) * d * k + 'px),calc(-50% + ' + Math.sin(g) * d * k + 'px))'; };
+      p.animate([{ transform: 'translate(-50%,-50%)', opacity: 1 }, { transform: at(a, .55), opacity: 1, offset: .4 }, { transform: at(w, 1) + ' scale(.3)', opacity: 0 }], { duration: 700 + Math.random() * 300, easing: 'ease-out' }).onfinish = (function (q) { return function () { q.remove(); }; })(p);
+    }
+  });
   /* Click ripple */
   document.addEventListener('pointerdown', function (e) {
     var t = e.target.closest('.btn,.card,.ib,.fab button,.chipcmd'); if (!t) return;
