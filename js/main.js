@@ -70,17 +70,18 @@
 
   /* Terminal */
   var term = $('#term'), out = $('#out'), inp = $('#in'), last = null, hist = [], hi = 0;
-  var PAGES = { home: 'index.html', about: 'about.html', skills: 'skills.html', services: 'services.html', journey: 'journey.html', projects: 'projects.html', contact: 'contact.html' };
+  var R = document.body.dataset.root || '', PAGES = { home: R + 'index.html', about: R + 'pages/about.html', skills: R + 'pages/skills.html', services: R + 'pages/services.html', projects: R + 'pages/projects.html', contact: R + 'pages/contact.html' };
   var L = { github: 'https://github.com/shreyasimadhu', facebook: 'https://www.facebook.com/spshampa.madhu.7', psbm: 'https://psbmlabs.github.io/', prothes: 'https://prothesbarai.github.io/', email: 'mailto:' + EMAIL };
   var PR = { fingerprint: 'fingerprint_scanner', bubble: 'bubble_shooter_game', tictactoe: 'tic_tac_toe', crud: 'curd_operation', watch: 'responsive_watches_website', login: 'responsive_login_form', dragdrop: 'drag_and_drop', header: 'responsive_header_with_annimation' };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var a = function (u, t) { return '<a href="' + u + '" target="_blank" rel="noopener">' + (t || u) + '</a>'; };
   var C = {
-    help: function () { return '<span class="h">Commands</span>\n' + [['about', 'who I am'], ['skills', 'tools and technologies'], ['services', 'what I build for you'], ['journey', 'experience and education'], ['projects', 'live demos'], ['psbm', 'my studio, PSBM Labs'], ['contact', 'email and profiles'], ['open &lt;name&gt;', 'open a project or profile'], ['goto &lt;page&gt;', 'jump to a page'], ['theme', 'toggle dark and light'], ['py &lt;code&gt;', 'run Python in your browser'], ['hire', 'start a project'], ['clear / exit', '']].map(function (r) { return '  ' + r[0] + ' '.repeat(Math.max(1, 18 - r[0].replace(/&lt;|&gt;/g, '.').length)) + r[1]; }).join('\n') + '\n<span class="d">Tab completes, arrow keys browse history.</span>'; },
+    help: function () { return '<span class="h">Commands</span>\n' + [['about', 'who I am'], ['skills', 'tools and technologies'], ['services', 'what I build for you'], ['family', 'the people behind me'], ['projects', 'live demos'], ['psbm', 'my studio, PSBM Labs'], ['contact', 'email and profiles'], ['open &lt;name&gt;', 'open a project or profile'], ['goto &lt;page&gt;', 'jump to a page'], ['theme', 'toggle dark and light'], ['py &lt;code&gt;', 'run Python in your browser'], ['hire', 'start a project'], ['clear / exit', '']].map(function (r) { return '  ' + r[0] + ' '.repeat(Math.max(1, 18 - r[0].replace(/&lt;|&gt;/g, '.').length)) + r[1]; }).join('\n') + '\n<span class="d">Tab completes, arrow keys browse history.</span>'; },
     about: function () { return 'Shreyasi Madhu (also Shreyasi Madhu Shampa, Shampa Madhu).\nFull-stack developer, WordPress expert and co-founder of PSBM Labs.\nClean, responsive websites, Django web apps and SEO.'; },
     whoami: function () { return 'shreyasi: full-stack web developer, founder at PSBM Labs'; },
     skills: function () { return 'HTML5  CSS3  Bootstrap  JavaScript  jQuery\nPython  Django  WordPress  SEO  UI/UX'; },
     services: function () { return 'Web design, web development (Django), WordPress, SEO,\ncreative design, bug fixing.'; },
+    family: function () { return 'Husband      Prothes Barai (PSBM Labs co-founder)\nMother       Maya Rani Madhu\nFather       Subodh Madhu\nBrothers     Sajib Madhu, Sabuj Madhu\nIn-laws      Angkan, Shikha Rani Biswas, Dr. Prosanta Barai\nSee the full cards on ' + a(PAGES.about + '#family', 'the About page') + '.'; },
     journey: function () { return '2020         Web design journey begins\n2021-2023    Web development\n2022-now     WordPress developer\n2018-2024    BSc CSE, BSMRSTU\n2025-2026    Co-founded PSBM Labs'; },
     projects: function () { return '<span class="h">Live projects</span> (try "open bubble")\n  ' + Object.keys(PR).join('  '); },
     psbm: function () { return 'PSBM Labs, co-founded with Prothes Barai.\n' + a(L.psbm) + '\n' + a(L.prothes); },
@@ -110,12 +111,16 @@
     print('<em>$</em>' + esc(l)); l = l.trim(); if (!l) return; hist.push(l); hi = hist.length;
     var p = l.split(/\s+/), fn = C[p[0].toLowerCase()], r = fn ? fn(p.slice(1), l) : '<span class="e">' + esc(p[0]) + ': command not found.</span> Type "help".'; if (r) print(r);
   }
-  function open() { if (!term) return; last = document.activeElement; term.hidden = false; document.body.style.overflow = 'hidden'; if (!out.children.length) print('<span class="h">Welcome.</span> This terminal knows this whole site and can run Python.\nType "help" to start.\n'); inp.focus(); var h = $('.fab span'); if (h) h.style.opacity = 0; }
-  function close() { term.hidden = true; document.body.style.overflow = ''; if (last && last.focus) last.focus(); }
+  function open() {
+    if (!term) return; last = document.activeElement; term.hidden = false;
+    if (!out.children.length) print('<span class="h">Welcome!</span> This is Shreyasi\'s interactive portfolio terminal.\nType <span class="cmd">help</span> or tap a command below. Tab autocompletes, the up arrow shows history.\nTry <span class="cmd">whoami</span>, <span class="cmd">projects</span>, <span class="cmd">family</span> or <span class="cmd">py print(2+2)</span>.\n');
+    inp.focus(); var h = $('.fab span'); if (h) h.style.opacity = 0;
+  }
+  function close() { term.hidden = true; if (last && last.focus) last.focus(); }
   if (term) {
-    $$('[data-term]').forEach(function (b) { b.addEventListener('click', open); });
+    $$('[data-term]').forEach(function (b) { b.addEventListener('click', function () { term.hidden ? open() : close(); }); });
     $('#close-term').addEventListener('click', close);
-    term.addEventListener('click', function (e) { if (e.target === term) close(); else if (!getSelection().toString()) inp.focus(); });
+    term.addEventListener('click', function (e) { var c = e.target.closest('.cmd,.chipcmd'); if (c) { run(c.textContent); inp.focus(); } else if (!getSelection().toString()) inp.focus(); });
     document.addEventListener('keydown', function (e) {
       var t = e.target, ty = /INPUT|TEXTAREA|SELECT/.test(t.tagName) || t.isContentEditable;
       if (e.key === '`' && !ty && !e.ctrlKey && !e.metaKey) { e.preventDefault(); term.hidden ? open() : close(); } else if (e.key === 'Escape' && !term.hidden) close();
@@ -127,4 +132,11 @@
       else if (e.key === 'Tab') { e.preventDefault(); var v = inp.value.toLowerCase(), m = v.indexOf(' ') < 0 ? names.filter(function (n) { return n.indexOf(v) === 0; }) : []; if (m.length === 1) inp.value = m[0] + ' '; else if (m.length > 1) print(m.join('  ')); }
     });
   }
+  /* Click ripple */
+  document.addEventListener('pointerdown', function (e) {
+    var t = e.target.closest('.btn,.card,.ib,.fab button,.chipcmd'); if (!t) return;
+    var r = t.getBoundingClientRect(), s = document.createElement('span'), d = Math.max(r.width, r.height) * 2;
+    s.className = 'rip'; s.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + (e.clientX - r.left - d / 2) + 'px;top:' + (e.clientY - r.top - d / 2) + 'px';
+    t.appendChild(s); setTimeout(function () { s.remove(); }, 650);
+  });
 })();
