@@ -189,6 +189,35 @@
     kick();
   })();
 
+
+  /* Typed role text (home) */
+  (function () {
+    var el = $('#typed'); if (!el || reduce) return;
+    var W = el.dataset.words.split('|'), wi = 0, ci = W[0].length, del = false;
+    el.textContent = W[0];
+    function tick() {
+      var w = W[wi], d = 70;
+      if (!del) { ci++; el.textContent = w.slice(0, ci); if (ci >= w.length) { del = true; d = 1700; } }
+      else { ci--; el.textContent = w.slice(0, ci); d = 32; if (ci <= 0) { del = false; wi = (wi + 1) % W.length; d = 320; } }
+      setTimeout(tick, d);
+    }
+    setTimeout(tick, 1800);
+  })();
+  /* Skill rings: animate and count up when visible */
+  (function () {
+    var rs = $$('.ring'); if (!rs.length) return;
+    function go(r) {
+      var p = +r.dataset.p, g = r.querySelector('.rg'), b = r.querySelector('b'); g.style.setProperty('--p', p); r.classList.add('on');
+      if (reduce) { b.textContent = p; return; }
+      var t0 = performance.now(); (function s(t) { var k = Math.min((t - t0) / 1500, 1); b.textContent = Math.round(p * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(s); })(t0);
+    }
+    if (!('IntersectionObserver' in window)) { rs.forEach(go); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { go(e.target); io.unobserve(e.target); } }); }, { threshold: .35 });
+    rs.forEach(function (r) { io.observe(r); });
+  })();
+  /* Spotlight cards follow the pointer */
+  $$('.sp').forEach(function (c) { c.addEventListener('pointermove', function (e) { var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }); });
+
   /* Click burst: a ring plus dots that swirl outward */
   document.addEventListener('pointerdown', function (e) {
     if (reduce || e.target.closest('input,textarea,.term')) return;
