@@ -2,7 +2,7 @@
   'use strict';
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
   var root = document.documentElement, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var EMAIL = 'shreyasi16@gmail.com';
+  var EMAIL = 'engr.shreyasimadhushampa@gmail.com', PHONE = '+8801870988995';
 
   /* Theme */
   var tb = $('#theme');
@@ -70,13 +70,14 @@
 
   /* Terminal */
   var term = $('#term'), out = $('#out'), inp = $('#in'), last = null, hist = [], hi = 0;
-  var R = document.body.dataset.root || '', PAGES = { home: R + 'index.html', about: R + 'pages/about.html', skills: R + 'pages/skills.html', services: R + 'pages/services.html', projects: R + 'pages/projects.html', contact: R + 'pages/contact.html' };
-  var L = { github: 'https://github.com/shreyasimadhu', facebook: 'https://www.facebook.com/spshampa.madhu.7', psbm: 'https://psbmlabs.github.io/', prothes: 'https://prothesbarai.github.io/', email: 'mailto:' + EMAIL };
+  var R = document.body.dataset.root || '', PAGES = { home: R + 'index.html', about: R + 'pages/about.html', skills: R + 'pages/skills.html', services: R + 'pages/services.html', projects: R + 'pages/projects.html', blog: R + 'blog/', contact: R + 'pages/contact.html', qr: R + 'pages/contact.html#qr' };
+  var L = { github: 'https://github.com/shreyasimadhu', facebook: 'https://www.facebook.com/shreyasi2.0', fbpage: 'https://www.facebook.com/shreyasi2.0', fbprofile: 'https://www.facebook.com/spshampa.madhu.7', psbm: 'https://psbmlabs.github.io/', prothes: 'https://prothesbarai.github.io/', email: 'mailto:' + EMAIL, phone: 'tel:' + PHONE };
+  var POSTS = { 'basic-computer-skills': 'How to Learn Basic Computer Skills', 'problem-solving-skills': 'How to Gain Problem-Solving Skills', 'learn-programming': 'How to Learn Programming' };
   var PR = { fingerprint: 'fingerprint_scanner', bubble: 'bubble_shooter_game', tictactoe: 'tic_tac_toe', crud: 'curd_operation', watch: 'responsive_watches_website', login: 'responsive_login_form', dragdrop: 'drag_and_drop', header: 'responsive_header_with_annimation' };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var a = function (u, t) { return '<a href="' + u + '" target="_blank" rel="noopener">' + (t || u) + '</a>'; };
   var C = {
-    help: function () { return '<span class="h">Commands</span>\n' + [['about', 'who I am'], ['skills', 'tools and technologies'], ['services', 'what I build for you'], ['family', 'the people behind me'], ['projects', 'live demos'], ['psbm', 'my studio, PSBM Labs'], ['contact', 'email and profiles'], ['open &lt;name&gt;', 'open a project or profile'], ['goto &lt;page&gt;', 'jump to a page'], ['theme', 'toggle dark and light'], ['py &lt;code&gt;', 'run Python in your browser'], ['hire', 'start a project'], ['clear / exit', '']].map(function (r) { return '  ' + r[0] + ' '.repeat(Math.max(1, 18 - r[0].replace(/&lt;|&gt;/g, '.').length)) + r[1]; }).join('\n') + '\n<span class="d">Tab completes, arrow keys browse history.</span>'; },
+    help: function () { return '<span class="h">Commands</span>\n' + [['about', 'who I am'], ['skills', 'tools and technologies'], ['services', 'what I build for you'], ['family', 'the people behind me'], ['projects', 'live demos'], ['blog', 'articles I wrote'], ['qr', 'scan my contact QR'], ['psbm', 'my studio, PSBM Labs'], ['contact', 'email and profiles'], ['open &lt;name&gt;', 'open a project or profile'], ['goto &lt;page&gt;', 'jump to a page'], ['theme', 'toggle dark and light'], ['py &lt;code&gt;', 'run Python in your browser'], ['hire', 'start a project'], ['clear / exit', '']].map(function (r) { return '  ' + r[0] + ' '.repeat(Math.max(1, 18 - r[0].replace(/&lt;|&gt;/g, '.').length)) + r[1]; }).join('\n') + '\n<span class="d">Tab completes, arrow keys browse history.</span>'; },
     about: function () { return 'Shreyasi Madhu (also Shreyasi Madhu Shampa, Shampa Madhu).\nFull-stack developer, WordPress expert and co-founder of PSBM Labs.\nClean, responsive websites, Django web apps and SEO.'; },
     whoami: function () { return 'shreyasi: full-stack web developer, founder at PSBM Labs'; },
     skills: function () { return 'HTML5  CSS3  Bootstrap  JavaScript  jQuery\nPython  Django  WordPress  SEO  UI/UX'; },
@@ -85,17 +86,20 @@
     journey: function () { return '2020         Web design journey begins\n2021-2023    Web development\n2022-now     WordPress developer\n2018-2024    BSc CSE, BSMRSTU\n2025-2026    Co-founded PSBM Labs'; },
     projects: function () { return '<span class="h">Live projects</span> (try "open bubble")\n  ' + Object.keys(PR).join('  '); },
     psbm: function () { return 'PSBM Labs, co-founded with Prothes Barai.\n' + a(L.psbm) + '\n' + a(L.prothes); },
-    contact: function () { return 'Email     ' + a(L.email, EMAIL) + '\nGitHub    ' + a(L.github) + '\nFacebook  ' + a(L.facebook); },
+    contact: function () { return 'Email     ' + a(L.email, EMAIL) + '\nPhone     ' + a(L.phone, '+880 1870-988995') + '\nGitHub    ' + a(L.github) + '\nFB page   ' + a(L.fbpage) + '\nFB profile ' + a(L.fbprofile) + '\nScan my QR codes on ' + a(PAGES.contact + '#qr', 'the Contact page') + '.'; },
+    blog: function () { return '<span class="h">Blog</span>\n' + Object.keys(POSTS).map(function (k) { return '  ' + a(R + 'blog/' + k + '.html', POSTS[k]).replace(' target="_blank" rel="noopener"', ''); }).join('\n') + '\nAll articles: ' + a(PAGES.blog, 'blog').replace(' target="_blank" rel="noopener"', ''); },
+    qr: function () { setTimeout(function () { location.href = PAGES.qr; }, 400); return 'Opening the QR codes ...'; },
     hire: function () { setTimeout(function () { location.href = L.email + '?subject=Project%20enquiry'; }, 400); return 'Opening your mail app ...'; },
+    call: function () { setTimeout(function () { location.href = L.phone; }, 400); return 'Calling ' + PHONE + ' ...'; },
     theme: function () { var t = root.dataset.theme === 'dark' ? 'light' : 'dark'; setTheme(t, true); return 'Theme: ' + t; },
     date: function () { return new Date().toString(); },
     sudo: function () { return '<span class="e">Nice try.</span> Use "hire" instead.'; },
     clear: function () { out.innerHTML = ''; },
     exit: function () { close(); },
     open: function (x) {
-      var n = (x[0] || '').toLowerCase(); if (!n) return 'Usage: open &lt;name&gt;. Try: ' + Object.keys(PR).concat(Object.keys(L)).join(', ');
+      var n = (x[0] || '').toLowerCase(); if (!n) return 'Usage: open &lt;name&gt;. Try: ' + Object.keys(PR).concat(['github', 'fbpage', 'fbprofile', 'psbm', 'prothes', 'email', 'phone']).join(', ');
       var u = L[n] || (PR[n] && 'https://shreyasimadhu.github.io/' + PR[n] + '/'); if (!u) return '<span class="e">open: ' + esc(n) + ': not found</span>';
-      if (n === 'email') location.href = u; else window.open(u, '_blank', 'noopener'); return 'Opening ' + esc(n) + ' ...';
+      if (n === 'email' || n === 'phone') location.href = u; else window.open(u, '_blank', 'noopener'); return 'Opening ' + esc(n) + ' ...';
     },
     goto: function (x) { var n = (x[0] || '').toLowerCase(); if (!PAGES[n]) return 'Usage: goto &lt;' + Object.keys(PAGES).join('|') + '&gt;'; location.href = PAGES[n]; return 'Going to ' + n + ' ...'; },
     py: function (x, raw) {
@@ -104,7 +108,7 @@
       loadPy().then(function (py) { var buf = []; py.setStdout({ batched: function (s) { buf.push(s); } }); var r; try { r = py.runPython(code); } catch (err) { return print('<span class="e">' + esc(String(err.message).split('\n').slice(-2).join('\n')) + '</span>'); } if (r !== undefined) buf.push(String(r)); print(esc(buf.join('\n')) || '<span class="d">(no output)</span>'); }, function () { print('<span class="e">Could not load Python. Check your connection.</span>'); });
     }
   };
-  C.ls = C.projects; C.cat = C.about; C.cd = C.goto; C.python = C.py; C.mail = C.hire; C.team = C.psbm;
+  C.articles = C.blog; C.contactqr = C.qr; C.ls = C.projects; C.cat = C.about; C.cd = C.goto; C.python = C.py; C.mail = C.hire; C.team = C.psbm;
   var names = Object.keys(C);
   function print(h) { var d = document.createElement('div'); d.innerHTML = h; out.appendChild(d); out.scrollTop = out.scrollHeight; }
   function run(l) {
@@ -132,6 +136,59 @@
       else if (e.key === 'Tab') { e.preventDefault(); var v = inp.value.toLowerCase(), m = v.indexOf(' ') < 0 ? names.filter(function (n) { return n.indexOf(v) === 0; }) : []; if (m.length === 1) inp.value = m[0] + ' '; else if (m.length > 1) print(m.join('  ')); }
     });
   }
+
+  /* Family: seamless infinite horizontal slider (identical copies, wraps with no visible jump) */
+  (function () {
+    var w = $('#famwrap'); if (!w) return;
+    var tr = $('.famtrack', w), set = tr && tr.firstElementChild, tg = $('#famtoggle');
+    if (!set || reduce || !('IntersectionObserver' in window)) { if (tg) tg.hidden = true; return; }
+    w.classList.add('live');
+    var x = 0, sw = 0, last = 0, speed = 38, hover = false, focus = false, user = false, drag = false, vis = true, moved = 0, sx = 0, sp = 0, rid = 0, resume;
+    function fill() {
+      sw = set.getBoundingClientRect().width; if (!sw) return;
+      var need = Math.ceil(w.clientWidth / sw) + 1;
+      while (tr.children.length < need) {
+        var c = set.cloneNode(true); c.setAttribute('aria-hidden', 'true');
+        [].slice.call(c.querySelectorAll('a')).forEach(function (l) { l.tabIndex = -1; });
+        tr.appendChild(c);
+      }
+    }
+    function put() { x = ((x % sw) + sw) % sw; tr.style.transform = 'translate3d(' + (-x) + 'px,0,0)'; }
+    function paused() { return user || hover || focus || drag || !vis || document.hidden; }
+    function frame(t) {
+      rid = 0; if (!last) last = t; var dt = Math.min(t - last, 64); last = t;
+      if (!paused() && sw) { x += speed * dt / 1000; put(); }
+      if (vis && !document.hidden) rid = requestAnimationFrame(frame);
+    }
+    function kick() { if (!rid) { last = 0; rid = requestAnimationFrame(frame); } }
+    fill(); put(); addEventListener('resize', function () { var r = x / (sw || 1); fill(); x = r * sw; put(); });
+    new IntersectionObserver(function (e) { vis = e[0].isIntersecting; if (vis) kick(); }).observe(w);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) kick(); });
+    w.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
+    w.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hover = false; kick(); } });
+    w.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    w.addEventListener('focusin', function () { focus = true; });
+    w.addEventListener('focusout', function () { focus = false; kick(); });
+    w.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button) return;
+      drag = true; moved = 0; sx = e.clientX; sp = x; clearTimeout(resume);
+    });
+    addEventListener('pointermove', function (e) {
+      if (!drag) return; var dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx));
+      if (moved > 6) { w.classList.add('drag'); x = sp - dx; put(); }
+    });
+    function end(e) {
+      if (!drag) return; drag = false; w.classList.remove('drag');
+      resume = setTimeout(kick, 400); kick();
+    }
+    addEventListener('pointerup', end); addEventListener('pointercancel', end);
+    w.addEventListener('click', function (e) { if (moved > 6) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
+    w.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); x += e.deltaX; put(); } }, { passive: false });
+    w.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { x += 296; put(); } else if (e.key === 'ArrowLeft') { x -= 296; put(); } });
+    if (tg) tg.addEventListener('click', function () { user = !user; tg.textContent = user ? 'Play motion' : 'Pause motion'; tg.setAttribute('aria-pressed', user); kick(); });
+    kick();
+  })();
+
   /* Click burst: a ring plus dots that swirl outward */
   document.addEventListener('pointerdown', function (e) {
     if (reduce || e.target.closest('input,textarea,.term')) return;
