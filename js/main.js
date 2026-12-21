@@ -78,10 +78,10 @@
   var a = function (u, t) { return '<a href="' + u + '" target="_blank" rel="noopener">' + (t || u) + '</a>'; };
   var C = {
     help: function () { return '<span class="h">Commands</span>\n' + [['about', 'who I am'], ['skills', 'tools and technologies'], ['services', 'what I build for you'], ['family', 'the people behind me'], ['projects', 'live demos'], ['blog', 'articles I wrote'], ['qr', 'scan my contact QR'], ['psbm', 'my studio, PSBM Labs'], ['contact', 'email and profiles'], ['open &lt;name&gt;', 'open a project or profile'], ['goto &lt;page&gt;', 'jump to a page'], ['theme', 'toggle dark and light'], ['py &lt;code&gt;', 'run Python in your browser'], ['hire', 'start a project'], ['clear / exit', '']].map(function (r) { return '  ' + r[0] + ' '.repeat(Math.max(1, 18 - r[0].replace(/&lt;|&gt;/g, '.').length)) + r[1]; }).join('\n') + '\n<span class="d">Tab completes, arrow keys browse history.</span>'; },
-    about: function () { return 'Shreyasi Madhu (also Shreyasi Madhu Shampa, Shampa Madhu).\nFull-stack developer, WordPress expert and co-founder of PSBM Labs.\nClean, responsive websites, Django web apps and SEO.'; },
+    about: function () { return 'Shreyasi Madhu (also Shreyasi Madhu Shampa, Shampa Madhu).\nFull-stack web and mobile developer, WordPress expert and co-founder of PSBM Labs.\nWebsites, Django, PHP and Go back ends, Flutter apps, SEO and security testing.'; },
     whoami: function () { return 'shreyasi: full-stack web developer, founder at PSBM Labs'; },
-    skills: function () { return 'HTML5  CSS3  Bootstrap  JavaScript  jQuery\nPython  Django  WordPress  SEO  UI/UX'; },
-    services: function () { return 'Web design, web development (Django), WordPress, SEO,\ncreative design, bug fixing.'; },
+    skills: function () { return 'HTML5  CSS3  Bootstrap  JavaScript  jQuery\nPython  Django  PHP  Go  Flutter  Dart\nWordPress  SEO  Cyber security  UI/UX'; },
+    services: function () { return 'Web design, web development (Django, PHP, Go),\nFlutter mobile apps, WordPress, SEO, security testing,\ncreative design, bug fixing.'; },
     family: function () { return 'Husband      Prothes Barai (PSBM Labs co-founder)\nMother       Maya Rani Madhu\nFather       Subodh Madhu\nBrothers     Sajib Madhu, Sabuj Madhu\nIn-laws      Angkan, Shikha Rani Biswas, Dr. Prosanta Barai\nSee the full cards on ' + a(PAGES.about + '#family', 'the About page') + '.'; },
     journey: function () { return '2020         Web design journey begins\n2021-2023    Web development\n2022-now     WordPress developer\n2018-2024    BSc CSE, BSMRSTU\n2025-2026    Co-founded PSBM Labs'; },
     projects: function () { return '<span class="h">Live projects</span> (try "open bubble")\n  ' + Object.keys(PR).join('  '); },

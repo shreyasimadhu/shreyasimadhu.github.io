@@ -306,3 +306,29 @@ main{overflow-x:clip}
 .rg small{display:none}.rg b::after{content:"%";font-size:.5em;color:var(--mut);margin-left:2px;font-weight:700}
 .sk-hero h1{max-width:20em}
 .foot .frow nav a{padding:4px 8px}
+
+.rings{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.rings .ring{flex:1 1 170px;max-width:200px}
+@media(max-width:620px){.rings .ring{flex-basis:140px;max-width:none}}
+
+/* home tech stack */
+.stack{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.sg{grid-column:span 2;padding:24px}.sg.w{grid-column:span 4}
+.sg:hover{transform:none}
+.sg h3{display:flex;align-items:center;gap:10px;font-size:1.1rem;flex-wrap:wrap}
+.sg h3 small{flex-basis:100%;font:500 .85rem var(--sans);color:var(--mut);margin:-4px 0 0 34px}
+.tiles{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px 8px 14px;border-radius:16px;text-align:center;
+ background:color-mix(in srgb,var(--c) 9%,var(--bg2));border:1px solid color-mix(in srgb,var(--c) 24%,var(--line));transition:transform .25s,box-shadow .25s,border-color .25s}
+.tile img{width:40px;height:40px;transition:transform .3s;filter:drop-shadow(0 4px 10px color-mix(in srgb,var(--c) 45%,transparent))}
+.tile span{font-size:.82rem;font-weight:700;line-height:1.25}
+.tile:hover{transform:translateY(-5px);border-color:var(--c);box-shadow:0 16px 32px -16px var(--c)}
+.tile:hover img{transform:scale(1.14) rotate(-4deg)}
+[data-theme=light] .tile img{filter:brightness(.82) saturate(1.15)}
+@media(max-width:1000px){.stack{grid-template-columns:repeat(2,1fr)}.sg,.sg.w{grid-column:span 1}.sg.w{grid-column:1/-1}}
+@media(max-width:620px){.stack{grid-template-columns:1fr}.sg,.sg.w{grid-column:auto}.sg{padding:20px}.tiles{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}}
+@media(prefers-reduced-motion:reduce){.tile,.tile img{transition:none}}
+
+.sg.w{grid-column:span 3}.tiles{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+@media(max-width:1000px){.sg.w{grid-column:span 1}.stack .sg:last-child{grid-column:1/-1}}
+@media(max-width:620px){.sg.w,.stack .sg:last-child{grid-column:auto}}
